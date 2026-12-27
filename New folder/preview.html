@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy 19th Birthday, White Softy 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --pink: #ffb6d5;
+    --light-pink: #fff0f7;
+    --deep-pink: #ff5caa;
+    --white: #ffffff;
+    --text: #a64d79;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff5fa,
+        #ffe0ef,
+        #ffd5e9,
+        #fff0f8
+    );
+    color: var(--text);
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ff4f9a;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 2;
+}
+
+button {
+    padding: 15px 30px;
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff91c4, #ff5fa8);
+    color: white;
+    font-size: 16px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(255,92,170,0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(255,92,170,0.4);
+}
+
+input {
+    padding: 16px;
+    border-radius: 50px;
+    border: 2px solid #ffc1dc;
+    background: #fffafd;
+    font-size: 18px;
+    text-align: center;
+    width: 230px;
+    margin: 25px 0;
+    color: #d94f91;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 20px #ffc1dc;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    position: relative;
+    z-index: 2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.card {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 35px;
+    padding: 40px 30px;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 15px 45px rgba(255,122,181,0.15);
+}
+
+.big-heart {
+    font-size: 85px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* BACKGROUND HEARTS */
+
+#heartBackground {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-heart {
+    position: absolute;
+    bottom: -80px;
+    color: #ff80b9;
+    opacity: 0.7;
+    animation: floatHeart linear infinite;
+    filter: drop-shadow(0 0 8px #ffc1dc);
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* SPARKLES */
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    color: white;
+    text-shadow: 0 0 10px #ff8fc4;
+    animation: sparkle 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* POPUPS */
+
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 192, 221, 0.4);
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.popup {
+    background: linear-gradient(145deg, #fff, #fff1f8);
+    border: 2px solid white;
+    border-radius: 35px;
+    padding: 40px 25px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 70px rgba(255,92,170,0.3);
+    animation: popupIn 0.7s ease;
+}
+
+@keyframes popupIn {
+    from {
+        transform: scale(0.6) translateY(40px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.gallery img,
+.gallery video {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 5px solid white;
+    box-shadow: 0 10px 30px rgba(255,92,170,0.18);
+    transition: 0.4s;
+}
+
+.gallery img:hover,
+.gallery video:hover {
+    transform: scale(1.04) rotate(1deg);
+}
+
+/* BIRTHDAY LETTER */
+
+.letter {
+    background: rgba(255,255,255,0.8);
+    border: 1px solid white;
+    border-radius: 30px;
+    max-width: 750px;
+    padding: 40px;
+    margin: 30px auto;
+    box-shadow: 0 10px 35px rgba(255,92,170,0.12);
+}
+
+footer {
+    padding: 40px 20px;
+    color: #e75c9b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .card, .popup, .letter {
+        padding: 30px 20px;
+    }
+
+    .gallery img,
+    .gallery video {
+        height: 240px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+
+<div id="heartBackground"></div>
+
+<!-- PASSWORD SCREEN -->
+
+<section id="passwordScreen" class="screen">
+
+    <div class="card">
+
+        <div class="big-heart">💗</div>
+
+        <h1>For My White Softy</h1>
+
+        <p>
+            A little world of pink, love, smiles,
+            and beautiful memories has been made
+            especially for you.
+        </p>
+
+        <p>Enter your secret password, birthday girl. 🎀</p>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Your secret password"
+            maxlength="10"
+        >
+
+        <br>
+
+        <button onclick="checkPassword()">
+            Unlock My Surprise 💌
+        </button>
+
+        <p id="error" style="color:#ff4f9a; margin-top:15px;"></p>
+
+    </div>
+
+</section>
+
+<!-- WELCOME POPUP -->
+
+<div id="welcomePopup" class="popup-overlay hidden">
+
+    <div class="popup">
+
+        <div class="big-heart">💖</div>
+
+        <h1>Welcome, White Softy!</h1>
+
+        <p>
+            Finally, you're here!
+            I have a little surprise waiting
+            for the most special birthday girl.
+        </p>
+
+        <br>
+
+        <button onclick="showBirthdayPopup()">
+            Open Your Surprise 🎁
+        </button>
+
+    </div>
+
+</div>
+
+<!-- HAPPY BIRTHDAY POPUP -->
+
+<div id="birthdayPopup" class="popup-overlay hidden">
+
+    <div class="popup">
+
+        <div style="font-size:75px;">🎂🎀✨</div>
+
+        <h1>Happy 19th Birthday!</h1>
+
+        <h2>My White Softy 💗</h2>
+
+        <p>
+            Nineteen looks like a beautiful new chapter.
+            May your life always be filled with
+            happiness, love, smiles, and magical moments.
+        </p>
+
+        <br>
+
+        <button onclick="showMemories()">
+            Happy Birthday! 🎉
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MAIN BIRTHDAY PAGE -->
+
+<section id="birthdayScreen" class="screen hidden">
+
+    <div class="card">
+
+        <div class="big-heart">💗</div>
+
+        <h1>Happy 19th Birthday</h1>
+
+        <h2>White Softy 🎀</h2>
+
+        <p>
+            Today is your day.
+            A day to celebrate your beautiful smile,
+            your dreams, your happiness,
+            and all the wonderful things
+            that make you special.
+        </p>
+
+        <br>
+
+        <p>Welcome to your little pink paradise. 🌸</p>
+
+    </div>
+
+    <!-- PHOTO SECTION -->
+
+    <br><br>
+
+    <h1>Our Beautiful Memories 📸</h1>
+
+    <p>Little moments, precious memories.</p>
+
+    <div class="gallery">
+
+        <img src="photo1.jpg" alt="Memory 1">
+        <img src="photo2.jpg" alt="Memory 2">
+        <img src="photo3.jpg" alt="Memory 3">
+        <img src="photo4.jpg" alt="Memory 4">
+
+    </div>
+
+    <!-- VIDEO SECTION -->
+
+    <br><br>
+
+    <h1>Our Little Moments 🎥</h1>
+
+    <p>Some memories deserve to be played again.</p>
+
+    <div class="gallery">
+
+        <video controls>
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+
+        <video controls>
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <!-- LETTER -->
+
+    <div class="letter">
+
+        <div style="font-size:60px;">💌</div>
+
+        <h1>A Little Letter From Elu</h1>
+
+        <p>
+            Happy Birthday, White Softy! 💗
+        </p>
+
+        <p>
+            On your 19th birthday, I wish you
+            endless happiness, peaceful days,
+            beautiful dreams, and countless reasons
+            to smile.
+        </p>
+
+        <p>
+            May this new chapter of your life bring
+            you everything your heart wishes for.
+            Keep shining, keep smiling,
+            and always be the wonderful person you are.
+        </p>
+
+        <p>
+            I hope this little website brings
+            a big smile to your face
+            and makes your birthday even more special.
+        </p>
+
+        <br>
+
+        <h2>With lots of love,</h2>
+
+        <h1>Elu ❤️</h1>
+
+    </div>
+
+    <footer>
+        <h2>Made with 💗 by Elu</h2>
+        For White Softy — 19th Birthday 🎂
+    </footer>
+
+</section>
+
+<script>
+
+// SECRET PASSWORD
+
+const correctPassword = "0305";
+
+function checkPassword() {
+
+    const enteredPassword =
+        document.getElementById("password").value;
+
+    if (enteredPassword === correctPassword) {
+
+        document.getElementById("passwordScreen")
+        .classList.add("hidden");
+
+        document.getElementById("welcomePopup")
+        .classList.remove("hidden");
+
+        startHeartAnimation();
+
+    } else {
+
+        document.getElementById("error").innerText =
+        "Wrong password! Try again, birthday girl 💕";
+
+    }
+
+}
+
+// POPUP 1
+
+function showBirthdayPopup() {
+
+    document.getElementById("welcomePopup")
+    .classList.add("hidden");
+
+    document.getElementById("birthdayPopup")
+    .classList.remove("hidden");
+
+}
+
+// POPUP 2
+
+function showMemories() {
+
+    document.getElementById("birthdayPopup")
+    .classList.add("hidden");
+
+    document.getElementById("birthdayScreen")
+    .classList.remove("hidden");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// FLOWING HEARTS
+
+let heartsStarted = false;
+
+function startHeartAnimation() {
+
+    if (heartsStarted) return;
+
+    heartsStarted = true;
+
+    const background =
+        document.getElementById("heartBackground");
+
+    const heartSymbols = [
+        "💗", "💕", "💖", "💘",
+        "🤍", "💓", "🌸", "🎀"
+    ];
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating-heart";
+
+        heart.innerText =
+            heartSymbols[
+                Math.floor(Math.random() * heartSymbols.length)
+            ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (Math.random() * 25 + 15) + "px";
+
+        heart.style.animationDuration =
+            (Math.random() * 5 + 6) + "s";
+
+        background.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 11000);
+
+    }, 350);
+
+    // SPARKLE EFFECT
+
+    setInterval(() => {
+
+        const sparkle = document.createElement("div");
+
+        sparkle.className = "sparkle";
+
+        sparkle.innerText = "✦";
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+
+        sparkle.style.top = Math.random() * 100 + "vh";
+
+        sparkle.style.fontSize =
+            (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => {
+            sparkle.remove();
+        }, 3000);
+
+    }, 400);
+
+}
+
+// ENTER KEY SUPPORT
+
+document.getElementById("password")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        checkPassword();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
